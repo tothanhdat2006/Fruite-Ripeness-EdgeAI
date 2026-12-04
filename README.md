@@ -1,4 +1,4 @@
-# FruitSense Edge — Smart Agriculture Fruit Detection & Ripeness Assessment on Snapdragon NPU
+# Fruit Ripeness EdgeAI — Smart Agriculture Fruit Detection & Ripeness Assessment on Snapdragon NPU
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20(minSdk%2031%20%7C%20arm64--v8a)-3DDC84?logo=android&logoColor=white)](android/)
 [![UI](https://img.shields.io/badge/UI-Kotlin%20%2B%20Jetpack%20Compose%20%2B%20CameraX-7F52FF?logo=kotlin&logoColor=white)](android/app/src/main/java/vn/edgeai/smartagri/ui/)
