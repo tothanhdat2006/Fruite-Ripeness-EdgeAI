@@ -1,0 +1,17 @@
+{
+  "id": "ttdatto/smartagri-buoi6-edgeai-fruit-ripeness",
+  "title": "SmartAgri Buoi6 EdgeAI Fruit Ripeness",
+  "code_file": "SmartAgri_Pipeline_Kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "lakshaytyagi01/fruit-detection",
+    "asadullahprl/fruits-ripeness-classification-dataset"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

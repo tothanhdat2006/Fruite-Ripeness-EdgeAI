@@ -1,0 +1,97 @@
+project:
+  name: "SmartAgri Edge AI"
+  version: "1.0.0"
+  seed: 42
+
+taxonomy:
+  fruits:
+    - apple
+    - banana
+    - orange
+    - tomato
+  ripeness_stages:
+    - unripe
+    - ripe
+    - overripe
+    - rotten
+  joint_classes:
+    - apple_unripe
+    - apple_ripe
+    - apple_overripe
+    - apple_rotten
+    - banana_unripe
+    - banana_ripe
+    - banana_overripe
+    - banana_rotten
+    - orange_unripe
+    - orange_ripe
+    - orange_overripe
+    - orange_rotten
+    - tomato_unripe
+    - tomato_ripe
+    - tomato_overripe
+    - tomato_rotten
+
+datasets:
+  huggingface:
+    - "TheCoffeeAddict/SmartHarvest"
+    - "darthraider/fruit-ripeness-detection-dataset"
+    - "Genius-Society/fruit_quality"
+    - "Densu341/Fresh-rotten-fruit"
+    - "ParsaVictor/tomato-ripeness-detection"
+  kaggle:
+    - "lakshaytyagi/fruit-detection-dataset"
+    - "shashwatwork/fruit-ripeness-dataset"
+    - "shahriar26s/banana-ripeness-classification-dataset"
+
+label_mapping:
+  # Normalize external dataset labels -> (fruit, ripeness)
+  fruit_aliases:
+    apple: "apple"
+    apples: "apple"
+    red_apple: "apple"
+    banana: "banana"
+    bananas: "banana"
+    lakatan_banana: "banana"
+    orange: "orange"
+    oranges: "orange"
+    tomato: "tomato"
+    tomatoes: "tomato"
+  ripeness_aliases:
+    unripe: "unripe"
+    freshunripe: "unripe"
+    green: "unripe"
+    immature: "unripe"
+    ripe: "ripe"
+    fresh: "ripe"
+    freshripe: "ripe"
+    mature: "ripe"
+    overripe: "overripe"
+    rotten: "rotten"
+    spoiled: "rotten"
+    damaged: "rotten"
+
+training:
+  detector:
+    base_model: "yolo11n.pt"   # Compatible with Ultralytics + split-head ONNX export -> W8A8
+    imgsz: 640
+    epochs: 35
+    batch: 16
+    conf_thres: 0.35
+    iou_thres: 0.45
+    calibration_samples: 300
+  classifier:
+    backbone: "mobilenet_v3_large"
+    imgsz: 224
+    epochs: 20
+    batch: 64
+    lr: 0.0003
+    label_smoothing: 0.05
+    calibration_samples: 320
+
+quantization:
+  weights_dtype: "INT8"
+  activations_dtype: "INT8"
+  range_scheme: "min_max"
+  target_runtime: "tflite"
+  target_device: "Samsung Galaxy S24 (Family)"
