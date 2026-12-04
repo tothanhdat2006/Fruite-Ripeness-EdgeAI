@@ -1,0 +1,41 @@
+# Secrets & Credentials (NEVER commit)
+kaggle_api.json
+kaggle.json
+*.key
+.env
+.env.*
+
+# Heavy ML Artifacts, Checkpoints & Raw Datasets
+ml_pipeline/outputs/
+ml_pipeline/runs/
+ml_pipeline/data_*/
+ml_pipeline/workspace/
+*.onnx
+*.pt
+*.pth
+*.npy
+*.npz
+*.h5
+*.hdf5
+__pycache__/
+*.pyc
+
+# Android / Gradle Build & IDE Artifacts
+android/.gradle/
+android/.idea/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+*.iml
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
